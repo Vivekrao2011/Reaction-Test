@@ -1,0 +1,122 @@
+:root {
+    --color-idle: #1e293b; /* Slate 800 */
+    --color-ready: #dc2626; /* Red 600 */
+    --color-click: #16a34a; /* Green 600 */
+    --color-result: #2563eb; /* Blue 600 */
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --transition-speed: 0.15s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0f172a;
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color var(--transition-speed) ease;
+    position: relative;
+}
+
+/* State Background Colors */
+#game-container.state-idle { background-color: var(--color-idle); }
+#game-container.state-ready { background-color: var(--color-ready); }
+#game-container.state-click { background-color: var(--color-click); }
+#game-container.state-result { background-color: var(--color-result); }
+#game-container.state-early { background-color: var(--color-ready); }
+
+.content {
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+#main-text {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#sub-text {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    transition: opacity 0.2s ease;
+}
+
+.stats-container {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 2rem;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1rem 2rem;
+    border-radius: 1rem;
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Pulsing animation for the wait state */
+@keyframes pulse {
+    0% { opacity: 0.7; }
+    50% { opacity: 1; }
+    100% { opacity: 0.7; }
+}
+
+.pulsing {
+    animation: pulse 1.5s infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    #main-text { font-size: 2.5rem; }
+    #sub-text { font-size: 1.125rem; }
+    .stats-container {
+        width: 90%;
+        justify-content: space-around;
+        padding: 0.75rem 1rem;
+    }
+}
